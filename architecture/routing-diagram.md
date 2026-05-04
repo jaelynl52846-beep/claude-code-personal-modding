@@ -7,11 +7,11 @@ User message -> Proxy Gateway (:3458)
   |-- try CC-Switch (:15721) [2s timeout]
   |     |-- CCR card selected -> CCR (:3457) -> model routing
   |     |-- DeepSeek Direct -> api.deepseek.com/anthropic/v1/messages
-  |     |-- Zhihui Relay -> <YOUR_RELAY_URL>/v1/messages
+  |     |-- Your Own Relay -> <YOUR_RELAY_URL>/v1/messages
   |     |-- Claude Official -> api.anthropic.com/v1/messages
   |
   |-- CC-Switch down -> fallback to CCR (:3457) directly
-        |-- claude-* models -> Zhihui relay
+        |-- claude-* models -> your relay
         |-- deepseek-* models -> DeepSeek direct
         |-- fallback -> deepseek-v4-flash
 
@@ -41,6 +41,6 @@ CDP Proxy (:3460) -- independent, browser automation only
 
 | Task Type | Model | Provider | Cost |
 |-----------|-------|----------|------|
-| Main conversation | claude-opus-4-7 | Zhihui relay | $$$ |
+| Main conversation | claude-opus-4-7 | your relay | $$$ |
 | Long context | deepseek-v4-pro | DeepSeek direct | $$ |
 | Background/subagent | deepseek-v4-flash | DeepSeek direct | $ |

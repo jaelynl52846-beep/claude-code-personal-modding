@@ -103,9 +103,9 @@ mkdir -p ~/.claude-code-router
   "CUSTOM_ROUTER_PATH": "~/.claude-code-router/custom-router.js",
   "Providers": [
     {
-      "name": "zhihui",
+      "name": "relay",
       "api_base_url": "https://<YOUR_RELAY_URL>/v1/messages",
-      "api_key": "<YOUR_ZHIHUI_API_KEY>",
+      "api_key": "<YOUR_RELAY_API_KEY>",
       "models": [
         "claude-opus-4-7",
         "claude-opus-4-7[1m]",
@@ -127,8 +127,8 @@ mkdir -p ~/.claude-code-router
     }
   ],
   "Router": {
-    "default":     "zhihui,claude-opus-4-7",
-    "think":       "zhihui,claude-opus-4-7",
+    "default":     "relay,claude-opus-4-7",
+    "think":       "relay,claude-opus-4-7",
     "longContext": "deepseek,deepseek-v4-pro",
     "background":  "deepseek,deepseek-v4-flash",
     "subagent":    "deepseek,deepseek-v4-flash",
@@ -137,7 +137,7 @@ mkdir -p ~/.claude-code-router
 }
 ```
 
-> **注意：** `<YOUR_ZHIHUI_API_KEY>` 和 `<YOUR_DEEPSEEK_API_KEY>` 需要用户自己填入。
+> **注意：** `<YOUR_RELAY_API_KEY>` 和 `<YOUR_DEEPSEEK_API_KEY>` 需要用户自己填入。
 > macOS 路径：`CUSTOM_ROUTER_PATH` 改为 `"~/.claude-code-router/custom-router.js"`。
 > Windows 路径：`CUSTOM_ROUTER_PATH` 改为 `"C:\\Users\\<用户名>\\.claude-code-router\\custom-router.js"`（双反斜杠）。
 
@@ -145,7 +145,7 @@ mkdir -p ~/.claude-code-router
 
 ```javascript
 // Custom router: model-based provider routing
-// - claude-* models → zhihui relay (auto-strip [1m] suffix)
+// - claude-* models → your relay (auto-strip [1m] suffix)
 // - deepseek-* models → DeepSeek direct
 // - fallback → deepseek-v4-flash
 
@@ -157,10 +157,10 @@ module.exports = async function router(req, config) {
     return `deepseek,${model}`;
   }
 
-  // Claude series → zhihui relay (strip [1m], zhihui doesn't support it)
+  // Claude series → your relay (strip [1m], relay doesn't support it)
   if (/^claude-/i.test(model)) {
     const cleanModel = model.replace(/\[1m\]$/, '');
-    return `zhihui,${cleanModel}`;
+    return `relay,${cleanModel}`;
   }
 
   // Fallback: unknown model → DeepSeek Flash (safe & cheap)
@@ -219,14 +219,14 @@ brew install --cask cc-switch
 | DISABLE_TELEMETRY | `true` |
 | NO_PROXY | `127.0.0.1` |
 
-**卡片 2 — Zhihui Relay (Claude)**
+**卡片 2 — Your Own Relay (Claude)**
 
 | 字段 | 值 |
 |------|-----|
-| Name | Zhihui Relay (Claude) |
+| Name | Your Own Relay (Claude) |
 | Provider Type | Relay |
 | ANTHROPIC_BASE_URL | `https://<YOUR_RELAY_URL>/v1/messages` |
-| ANTHROPIC_AUTH_TOKEN | `<YOUR_ZHIHUI_API_KEY>` |
+| ANTHROPIC_AUTH_TOKEN | `<YOUR_RELAY_API_KEY>` |
 | ANTHROPIC_DEFAULT_OPUS_MODEL | `claude-opus-4-7` |
 | ANTHROPIC_DEFAULT_SONNET_MODEL | `claude-sonnet-4-6` |
 | ANTHROPIC_DEFAULT_HAIKU_MODEL | `claude-haiku-4-5-20251001` |
@@ -257,7 +257,7 @@ brew install --cask cc-switch
 
 - CC-Switch 切换卡片 = 整包替换 `~/.claude/settings.json` 的 env 段
 - 日常使用选 "CCR (Auto Router)" 省钱混合模式
-- 需要全真 Claude 时切 "Zhihui Relay"
+- 需要全真 Claude 时切 "Your Own Relay"
 - CC-Switch 还管理 MCP 服务器、Prompts、Skills、配置备份、WebDAV 同步
 
 ### CC-Switch Proxy 接入（重要）
@@ -1233,7 +1233,7 @@ sqlite3 ~/.cc-switch/cc-switch.db "SELECT name, is_current FROM providers WHERE 
 
 | 值 | 用在哪里 | 说明 |
 |----|----------|------|
-| `<YOUR_ZHIHUI_API_KEY>` | CCR config.json, CC-Switch 卡片 2 | zhihui 中转站 API key |
+| `<YOUR_RELAY_API_KEY>` | CCR config.json, CC-Switch 卡片 2 | your relay API key |
 | `<YOUR_DEEPSEEK_API_KEY>` | CCR config.json, CC-Switch 卡片 3 | DeepSeek 官方 API key |
 | `<YOUR_ANTHROPIC_API_KEY>` | CC-Switch 卡片 4（可选） | Anthropic 官方 API key |
 | `<hostname>` | Memory 目录路径 | 新电脑的 hostname |

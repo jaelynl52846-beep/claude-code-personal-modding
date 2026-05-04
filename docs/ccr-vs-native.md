@@ -11,7 +11,7 @@
 改动层级（从底到顶）：
 
 ```
-API 请求 → Proxy Gateway (:3458) → CC-Switch (:15721) → CCR Proxy (:3457) → custom-router.js → zhihui / DeepSeek 分流
+API 请求 → Proxy Gateway (:3458) → CC-Switch (:15721) → CCR Proxy (:3457) → custom-router.js → relay / DeepSeek 分流
                 ↕ 网关自动降级：CC-Switch 挂了 → 直接走 CCR
                 ↕ CC-Switch 管理 provider 切换（4 张卡片一键切线路）
                 ↕ CDP Proxy (:3460) 独立处理浏览器自动化
@@ -38,15 +38,15 @@ CCR 是 npm 包 `@musistudio/claude-code-router`，全局安装。
 
 | Provider | API 地址 | 承载模型 |
 |----------|----------|----------|
-| `zhihui` | `https://<YOUR_RELAY_URL>/v1/messages` | claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5 |
+| `relay` | `https://<YOUR_RELAY_URL>/v1/messages` | claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5 |
 | `deepseek` | `https://api.deepseek.com/anthropic/v1/messages` | deepseek-v4-pro, deepseek-v4-flash |
 
 **Router — 6 条按任务类型自动分流规则：**
 
 | 规则 | 任务类型 | 路由到 | 目的 |
 |------|----------|--------|------|
-| `default` | 主对话 | zhihui → claude-opus-4-7 | 判断/推理，该花就花 |
-| `think` | 思考模式 | zhihui → claude-opus-4-7 | 深度推理 |
+| `default` | 主对话 | relay → claude-opus-4-7 | 判断/推理，该花就花 |
+| `think` | 思考模式 | relay → claude-opus-4-7 | 深度推理 |
 | `longContext` | 长上下文 | deepseek → deepseek-v4-pro | 百万 token 阅读，v4-pro 够用 |
 | `background` | 后台任务 | deepseek → deepseek-v4-flash | 最便宜 |
 | `subagent` | 子 agent | deepseek → deepseek-v4-flash | 员工干活，不需 Opus |
@@ -55,7 +55,7 @@ CCR 是 npm 包 `@musistudio/claude-code-router`，全局安装。
 **custom-router.js 分流逻辑：**
 
 ```javascript
-// claude-* 模型 → zhihui 中转站（自动剥 [1m] 后缀）
+// claude-* 模型 → your relay（自动剥 [1m] 后缀）
 // deepseek-* 模型 → DeepSeek 直连（零差价）
 // 其他兜底 → deepseek-v4-flash
 ```
@@ -75,7 +75,7 @@ CCR 是 npm 包 `@musistudio/claude-code-router`，全局安装。
 | 卡片 | BASE_URL | Opus | Sonnet | Haiku | 当前 |
 |------|----------|------|--------|-------|------|
 | CCR (Auto Router) | `127.0.0.1:3457` | claude-opus-4-7 | deepseek-v4-pro | deepseek-v4-flash | ✅ |
-| Zhihui Relay | `<YOUR_RELAY_URL>` | claude-opus-4-7 | claude-sonnet-4-6 | claude-haiku-4-5 | |
+| Your Own Relay | `<YOUR_RELAY_URL>` | claude-opus-4-7 | claude-sonnet-4-6 | claude-haiku-4-5 | |
 | DeepSeek Direct | `api.deepseek.com` | deepseek-v4-pro | deepseek-v4-pro | deepseek-v4-flash | |
 | Claude Official | (空) | (默认) | (默认) | (默认) | |
 

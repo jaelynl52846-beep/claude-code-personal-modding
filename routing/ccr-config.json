@@ -5,7 +5,7 @@
     "CUSTOM_ROUTER_PATH":  "C:\\Users\\<USERNAME>\\.claude-code-router\\custom-router.js",
     "Providers":  [
                       {
-                          "name":  "zhihui",
+                          "name":  "relay",
                           "api_base_url":  "https://<YOUR_RELAY_URL>/v1/messages",
                           "api_key":  "<YOUR_API_KEY>",
                           "models":  [
@@ -37,8 +37,8 @@
                       }
                   ],
     "Router":  {
-                   "default":  "zhihui,claude-opus-4-7",
-                   "think":  "zhihui,claude-opus-4-7",
+                   "default":  "relay,claude-opus-4-7",
+                   "think":  "relay,claude-opus-4-7",
                    "longContext":  "deepseek,deepseek-v4-pro",
                    "background":  "deepseek,deepseek-v4-flash",
                    "subagent":  "deepseek,deepseek-v4-flash",

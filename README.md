@@ -15,10 +15,10 @@ Claude Code (ANTHROPIC_BASE_URL -> :3458)
    |  try CC-Switch -> 2s timeout -> fallback CCR
    |
    CC-Switch :15721 (provider management)
-   |  4 cards: CCR / DeepSeek Direct / Zhihui Relay / Claude Official
+   |  4 cards: CCR / DeepSeek Direct / Your Own Relay / Claude Official
    |
    CCR :3457 (protocol translation + task routing)
-   |  claude-* -> Zhihui relay
+   |  claude-* -> your relay
    |  deepseek-* -> DeepSeek direct
    |  Built-in: default->Opus, longContext->v4-pro, subagent->v4-flash
    |

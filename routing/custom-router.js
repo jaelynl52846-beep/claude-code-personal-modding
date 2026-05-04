@@ -1,7 +1,7 @@
 // ~/.claude-code-router/custom-router.js
 // 自定义路由：根据请求里的 model 名直接决定 provider
 // - deepseek-* 系列 → deepseek 直连（你自己的 key，零差价）
-// - claude-* 系列 → zhihui 中转站（你的中转 token）
+// - claude-* 系列 → your relay（你的中转 token）
 // - 其他（背景/subagent 关键词） → deepseek-v4-flash 兜底
 
 module.exports = async function router(req, config) {
@@ -13,11 +13,11 @@ module.exports = async function router(req, config) {
     return `deepseek,${model}`;
   }
 
-  // Claude 系列 → zhihui 中转站
+  // Claude 系列 → your relay
   if (/^claude-/i.test(model)) {
-    // zhihui 没有 [1m] 渠道，自动剥掉
+    // relay 没有 [1m] 渠道，自动剥掉
     const cleanModel = model.replace(/\[1m\]$/, '');
-    return `zhihui,${cleanModel}`;
+    return `relay,${cleanModel}`;
   }
 
   // 兜底：未知 model → DeepSeek-Flash（便宜安全）
