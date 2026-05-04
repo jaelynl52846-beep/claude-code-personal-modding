@@ -1,0 +1,24 @@
+# Secrets
+.credentials.json
+*.bak*
+history.jsonl
+
+# Runtime
+cache/
+sessions/
+telemetry/
+shell-snapshots/
+paste-cache/
+file-history/
+downloads/
+ide/
+session-env/
+tasks/
+plans/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

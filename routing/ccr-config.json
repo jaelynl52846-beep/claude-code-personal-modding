@@ -1,0 +1,48 @@
+{
+    "log":  true,
+    "LOG_LEVEL":  "info",
+    "API_TIMEOUT_MS":  600000,
+    "CUSTOM_ROUTER_PATH":  "C:\\Users\\Jing\\.claude-code-router\\custom-router.js",
+    "Providers":  [
+                      {
+                          "name":  "zhihui",
+                          "api_base_url":  "https://cc1.zhihuiapi.top/v1/messages",
+                          "api_key":  "<YOUR_API_KEY>",
+                          "models":  [
+                                         "claude-opus-4-7",
+                                         "claude-opus-4-7[1m]",
+                                         "claude-sonnet-4-6",
+                                         "claude-haiku-4-5-20251001"
+                                     ],
+                          "transformer":  {
+                                              "use":  [
+                                                          "Anthropic"
+                                                      ]
+                                          }
+                      },
+                      {
+                          "name":  "deepseek",
+                          "api_base_url":  "https://api.deepseek.com/anthropic/v1/messages",
+                          "api_key":  "<YOUR_API_KEY>",
+                          "models":  [
+                                         "deepseek-v4-pro",
+                                         "deepseek-v4-pro[1m]",
+                                         "deepseek-v4-flash"
+                                     ],
+                          "transformer":  {
+                                              "use":  [
+                                                          "Anthropic"
+                                                      ]
+                                          }
+                      }
+                  ],
+    "Router":  {
+                   "default":  "zhihui,claude-opus-4-7",
+                   "think":  "zhihui,claude-opus-4-7",
+                   "longContext":  "deepseek,deepseek-v4-pro",
+                   "background":  "deepseek,deepseek-v4-flash",
+                   "subagent":  "deepseek,deepseek-v4-flash",
+                   "webSearch":  "deepseek,deepseek-v4-flash"
+               },
+    "PORT":  3457
+}

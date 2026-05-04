@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python *)",
+      "Bash(ccr restart *)",
+      "Bash(ccr status *)",
+      "Bash(ccr code *)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(curl *)",
+      "Bash(gh repo *)",
+      "Bash(npm info *)",
+      "Bash(sqlite3 *)",
+      "Bash(node *)",
+      "Bash(ls *)",
+      "Bash(cp *)",
+      "Bash(rm *)",
+      "Bash(mkdir *)",
+      "Bash(powershell *)",
+      "Bash(npx *)",
+      "Bash(gh auth *)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

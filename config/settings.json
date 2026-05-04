@@ -1,0 +1,103 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "<YOUR_TOKEN>",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:3457",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek-v4-flash[1M]",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-7",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "deepseek-v4-pro[1M]",
+    "API_TIMEOUT_MS": "600000",
+    "CDP_PROXY_PORT": "3460",
+    "DISABLE_COST_WARNINGS": "true",
+    "DISABLE_TELEMETRY": "true",
+    "NO_PROXY": "127.0.0.1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(pip list *)",
+      "Bash(conda info *)",
+      "Bash(conda create *)",
+      "Bash(conda run *)",
+      "WebSearch",
+      "Bash(curl *)",
+      "Bash(gh repo *)",
+      "Bash(npm info *)",
+      "Bash(sqlite3 *)",
+      "Bash(node *)",
+      "Bash(ls *)",
+      "Bash(cp *)",
+      "Bash(rm *)",
+      "Bash(mkdir *)"
+    ],
+    "additionalDirectories": []
+  },
+  "model": "opus[1m]",
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Jing\\.coffee-cli\\hooks\\coffee-cli-hook.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Jing\\.coffee-cli\\hooks\\coffee-cli-hook.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Jing\\.coffee-cli\\hooks\\coffee-cli-hook.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Jing\\.claude\\hooks\\routing-guard.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Jing\\.coffee-cli\\hooks\\coffee-cli-hook.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\Users\\Jing\\.coffee-cli\\hooks\\coffee-cli-hook.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "document-skills@anthropic-agent-skills": true,
+    "pua@pua-skills": true
+  },
+  "effortLevel": "xhigh",
+  "theme": "auto"
+}
