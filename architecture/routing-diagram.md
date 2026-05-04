@@ -7,7 +7,7 @@ User message -> Proxy Gateway (:3458)
   |-- try CC-Switch (:15721) [2s timeout]
   |     |-- CCR card selected -> CCR (:3457) -> model routing
   |     |-- DeepSeek Direct -> api.deepseek.com/anthropic/v1/messages
-  |     |-- Zhihui Relay -> cc1.zhihuiapi.top/v1/messages
+  |     |-- Zhihui Relay -> <YOUR_RELAY_URL>/v1/messages
   |     |-- Claude Official -> api.anthropic.com/v1/messages
   |
   |-- CC-Switch down -> fallback to CCR (:3457) directly

@@ -104,7 +104,7 @@ mkdir -p ~/.claude-code-router
   "Providers": [
     {
       "name": "zhihui",
-      "api_base_url": "https://cc1.zhihuiapi.top/v1/messages",
+      "api_base_url": "https://<YOUR_RELAY_URL>/v1/messages",
       "api_key": "<YOUR_ZHIHUI_API_KEY>",
       "models": [
         "claude-opus-4-7",
@@ -225,7 +225,7 @@ brew install --cask cc-switch
 |------|-----|
 | Name | Zhihui Relay (Claude) |
 | Provider Type | Relay |
-| ANTHROPIC_BASE_URL | `https://cc1.zhihuiapi.top/v1/messages` |
+| ANTHROPIC_BASE_URL | `https://<YOUR_RELAY_URL>/v1/messages` |
 | ANTHROPIC_AUTH_TOKEN | `<YOUR_ZHIHUI_API_KEY>` |
 | ANTHROPIC_DEFAULT_OPUS_MODEL | `claude-opus-4-7` |
 | ANTHROPIC_DEFAULT_SONNET_MODEL | `claude-sonnet-4-6` |
@@ -496,7 +496,7 @@ ls ~/.coffee-cli/hooks/coffee-cli-hook.py  # 应该存在
 
 > **macOS 注意：** 所有 Python 路径中的 `\` 改为 `/`。如果 macOS 用 `python3` 而非 `python`，修改 `"command"` 中的 `python` 为 `python3`。
 >
-> **重要：** 模板中的 `~` 路径需要替换为实际绝对路径。Claude Code 的 hook runner 可能不展开 `~`。Windows 示例：`"python \"C:\\Users\\Jing\\.claude\\hooks\\routing-guard.py\""`，macOS 示例：`"python3 \"/Users/jing/.claude/hooks/routing-guard.py\""`。
+> **重要：** 模板中的 `~` 路径需要替换为实际绝对路径。Claude Code 的 hook runner 可能不展开 `~`。Windows 示例：`"python \"C:\\Users\\<USERNAME>\\.claude\\hooks\\routing-guard.py\""`，macOS 示例：`"python3 \"/Users/jing/.claude/hooks/routing-guard.py\""`。
 
 ### settings.local.json
 

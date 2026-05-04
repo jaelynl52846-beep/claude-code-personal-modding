@@ -1,6 +1,6 @@
 # CCR Code vs Native Claude Code — 差异总览
 
-> 生成日期：2026-05-04 | 基于 `C:\Users\Jing\.claude\` 配置环境实际文件
+> 生成日期：2026-05-04 | 基于 `C:\Users\<USERNAME>\.claude\` 配置环境实际文件
 
 ---
 
@@ -38,7 +38,7 @@ CCR 是 npm 包 `@musistudio/claude-code-router`，全局安装。
 
 | Provider | API 地址 | 承载模型 |
 |----------|----------|----------|
-| `zhihui` | `https://cc1.zhihuiapi.top/v1/messages` | claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5 |
+| `zhihui` | `https://<YOUR_RELAY_URL>/v1/messages` | claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5 |
 | `deepseek` | `https://api.deepseek.com/anthropic/v1/messages` | deepseek-v4-pro, deepseek-v4-flash |
 
 **Router — 6 条按任务类型自动分流规则：**
@@ -66,7 +66,7 @@ CCR 是 npm 包 `@musistudio/claude-code-router`，全局安装。
 
 ### 2.2 CC-Switch 管理面板
 
-**安装位置：** `C:\Users\Jing\CC-Switch\cc-switch.exe`（便携版 28MB）+ `C:\Users\Jing\cc-switch-cli\cc-switch.exe`（CLI 版）
+**安装位置：** `C:\Users\<USERNAME>\CC-Switch\cc-switch.exe`（便携版 28MB）+ `C:\Users\<USERNAME>\cc-switch-cli\cc-switch.exe`（CLI 版）
 
 **数据库：** `~/.cc-switch/cc-switch.db`（SQLite，15 张表）
 
@@ -75,7 +75,7 @@ CCR 是 npm 包 `@musistudio/claude-code-router`，全局安装。
 | 卡片 | BASE_URL | Opus | Sonnet | Haiku | 当前 |
 |------|----------|------|--------|-------|------|
 | CCR (Auto Router) | `127.0.0.1:3457` | claude-opus-4-7 | deepseek-v4-pro | deepseek-v4-flash | ✅ |
-| Zhihui Relay | `cc1.zhihuiapi.top` | claude-opus-4-7 | claude-sonnet-4-6 | claude-haiku-4-5 | |
+| Zhihui Relay | `<YOUR_RELAY_URL>` | claude-opus-4-7 | claude-sonnet-4-6 | claude-haiku-4-5 | |
 | DeepSeek Direct | `api.deepseek.com` | deepseek-v4-pro | deepseek-v4-pro | deepseek-v4-flash | |
 | Claude Official | (空) | (默认) | (默认) | (默认) | |
 
@@ -284,7 +284,7 @@ Stop hook，每轮 assistant 结束后审计 transcript：如果本轮用了 too
 
 原生：无持久化跨会话 memory。
 
-当前：`~/.claude/projects/C--Users-Jing/memory/` 下 7 个文件。
+当前：`~/.claude/projects/C--Users-<USERNAME>/memory/` 下 7 个文件。
 
 | 文件 | 类型 | 内容 |
 |------|------|------|
@@ -356,8 +356,8 @@ Claude Code hook 事件 → coffee-cli-hook.py → TCP 127.0.0.1:HOOK_PORT → C
 | `~/.claude-code-router/custom-router.js` | CCR 自定义分流逻辑 |
 | `~/.claude-code-router/plugins/` | CCR 插件目录 |
 | `~/.cc-switch/cc-switch.db` | CC-Switch 数据库（providers, proxy_config, request_logs 等 15 表） |
-| `C:\Users\Jing\CC-Switch\cc-switch.exe` | CC-Switch 便携版 |
-| `C:\Users\Jing\cc-switch-cli\cc-switch.exe` | CC-Switch CLI 版 |
+| `C:\Users\<USERNAME>\CC-Switch\cc-switch.exe` | CC-Switch 便携版 |
+| `C:\Users\<USERNAME>\cc-switch-cli\cc-switch.exe` | CC-Switch CLI 版 |
 | `~/.claude/plugins/installed_plugins.json` | 插件清单 |
 | `~/.claude.json` | MCP 服务器配置（context7 等） |
 | `~/.claude/plugins/cache/pua-skills/pua/3.2.3/` | PUA 插件本体 |
@@ -365,6 +365,6 @@ Claude Code hook 事件 → coffee-cli-hook.py → TCP 127.0.0.1:HOOK_PORT → C
 | `~/.claude/skills/vibeid/` | VibeID 自定义 skill |
 | `~/.claude/skills/web-access/` | Web 访问自定义 skill |
 | `~/.claude/agents/` | 178 文件（172 agent + 6 参考文档） |
-| `~/.claude/projects/C--Users-Jing/memory/` | 7 个 memory 文件 |
+| `~/.claude/projects/C--Users-<USERNAME>/memory/` | 7 个 memory 文件 |
 | `~/.claude/backups/` | `.claude.json` 自动备份（5 份时间戳快照） |
 | `~/.claude/pua/teardown.jsonl` | PUA 插件状态 |
